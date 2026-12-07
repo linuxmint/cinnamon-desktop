@@ -215,7 +215,9 @@ gnome_desktop_get_session_user_pwent (void)
 {
     struct passwd *pwent = NULL;
 
-    if (getuid () != geteuid ()) {
+    /* Only root can be acting for another user. Anything else may have
+     * inherited SUDO_UID/PKEXEC_UID from a root parent (pkexec --user). */
+    if (getuid () != geteuid () || geteuid () != 0) {
         gint uid = getuid ();
         pwent = getpwuid (uid);
     } else if (g_getenv ("SUDO_UID") != NULL) {
