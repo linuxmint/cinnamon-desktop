@@ -36,22 +36,22 @@ msgstr "%B %-e일 %A"
 #. Default date/time format when show-date, show-seconds, use-24h are set
 #: libcinnamon-desktop/gnome-wall-clock.c:72
 msgid "%A %B %-e, %R:%S"
-msgstr "%B %-e일 (%A), %R:%S"
+msgstr "%B %-e일 (%a) %R:%S"
 
 #. Default date/time format when show-date, show-seconds are set
 #: libcinnamon-desktop/gnome-wall-clock.c:75
 msgid "%A %B %-e, %-l:%M:%S %p"
-msgstr "%B %-e일 (%A), %p %-l:%M:%S"
+msgstr "%B %-e일 (%a) %p %-l:%M:%S"
 
 #. Default date/time format when show-date, use-24h are set
 #: libcinnamon-desktop/gnome-wall-clock.c:78
 msgid "%A %B %-e, %R"
-msgstr "%B %-e일 (%A), %R"
+msgstr "%B %-e일 (%a) %R"
 
 #. Default date/time format when just show-date is set
 #: libcinnamon-desktop/gnome-wall-clock.c:81
 msgid "%A %B %-e, %-l:%M %p"
-msgstr "%B %-e일 (%A), %p %-l:%M"
+msgstr "%B %-e일 (%a) %p %-l:%M"
 
 #. Default date/time format when show-seconds, use-24h are set
 #: libcinnamon-desktop/gnome-wall-clock.c:84
