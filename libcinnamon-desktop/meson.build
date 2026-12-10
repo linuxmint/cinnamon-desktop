@@ -126,7 +126,7 @@ gnome.generate_gir(libcinnamon_desktop,
 
 # FIXME
 # https://github.com/mesonbuild/meson/issues/1687
-custom_target('gsettings-enums',
+gsettings_enums = custom_target('gsettings-enums',
   input : libcinnamon_desktop_headers + libcinnamon_desktop_misc_headers + cdesktop_headers,
   output: 'org.cinnamon.desktop.enums.xml',
   capture: true,
@@ -141,4 +141,10 @@ custom_target('gsettings-enums',
   ],
   install: true,
   install_dir: join_paths(get_option('datadir'), 'glib-2.0', 'schemas'),
+)
+
+test_wall_clock_format = executable('test-wall-clock-format',
+  'test-wall-clock-format.c',
+  dependencies: gio,
+  link_with: libcinnamon_desktop,
 )
