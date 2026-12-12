@@ -42,6 +42,7 @@ struct GvcMixerCardPrivate
         guint          id;
         guint          index;
         char          *name;
+        char          *pa_name;
         char          *icon_name;
         char          *profile;
         char          *target_profile;
@@ -120,6 +121,25 @@ gvc_mixer_card_set_name (GvcMixerCard *card,
         g_free (card->priv->name);
         card->priv->name = g_strdup (name);
         g_object_notify_by_pspec (G_OBJECT (card), obj_props[PROP_NAME]);
+
+        return TRUE;
+}
+
+const char *
+gvc_mixer_card_get_pa_name (GvcMixerCard *card)
+{
+        g_return_val_if_fail (GVC_IS_MIXER_CARD (card), NULL);
+        return card->priv->pa_name;
+}
+
+gboolean
+gvc_mixer_card_set_pa_name (GvcMixerCard *card,
+                            const char   *pa_name)
+{
+        g_return_val_if_fail (GVC_IS_MIXER_CARD (card), FALSE);
+
+        g_free (card->priv->pa_name);
+        card->priv->pa_name = g_strdup (pa_name);
 
         return TRUE;
 }
@@ -568,6 +588,9 @@ gvc_mixer_card_finalize (GObject *object)
 
         g_free (mixer_card->priv->name);
         mixer_card->priv->name = NULL;
+
+        g_free (mixer_card->priv->pa_name);
+        mixer_card->priv->pa_name = NULL;
 
         g_free (mixer_card->priv->icon_name);
         mixer_card->priv->icon_name = NULL;
