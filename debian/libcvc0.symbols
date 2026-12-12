@@ -27,6 +27,7 @@ libcvc.so.0 libcvc0 #MINVER#
  gvc_mixer_card_get_index@Base 4.2.0
  gvc_mixer_card_get_name@Base 4.2.0
  gvc_mixer_card_get_pa_context@Base 4.2.0
+ gvc_mixer_card_get_pa_name@Base 6.8.3
  gvc_mixer_card_get_ports@Base 4.2.0
  gvc_mixer_card_get_profile@Base 4.2.0
  gvc_mixer_card_get_profiles@Base 4.2.0
@@ -36,6 +37,7 @@ libcvc.so.0 libcvc0 #MINVER#
  gvc_mixer_card_remove_port@Base 6.6.2
  gvc_mixer_card_set_icon_name@Base 4.2.0
  gvc_mixer_card_set_name@Base 4.2.0
+ gvc_mixer_card_set_pa_name@Base 6.8.3
  gvc_mixer_card_set_ports@Base 4.2.0
  gvc_mixer_card_set_profile@Base 4.2.0
  gvc_mixer_card_set_profiles@Base 4.2.0
@@ -130,6 +132,7 @@ libcvc.so.0 libcvc0 #MINVER#
  gvc_mixer_ui_device_direction_get_type@Base 5.3.0
  gvc_mixer_ui_device_get_active_profile@Base 4.2.0
  gvc_mixer_ui_device_get_best_profile@Base 4.2.0
+ gvc_mixer_ui_device_get_card_pa_name@Base 6.8.3
  gvc_mixer_ui_device_get_description@Base 4.2.0
  gvc_mixer_ui_device_get_gicon@Base 4.2.0
  gvc_mixer_ui_device_get_icon_name@Base 4.2.0
