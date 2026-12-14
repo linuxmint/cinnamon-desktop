@@ -10,17 +10,18 @@ msgstr ""
 "Project-Id-Version: cinnamon-desktop 2.12.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-27 10:22-0400\n"
-"PO-Revision-Date: 2010-09-27 22:48+0200\n"
-"Last-Translator: Gil Forcada <gilforcada@guifi.net>\n"
+"PO-Revision-Date: 2026-12-10 11:22+0100\n"
+"Last-Translator: Quentin PAGÈS <quentinantonin@free.fr>\n"
 "Language-Team: Catalan <tradgnome@softcatala.org>\n"
 "Language: ca\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.10\n"
 
 #: libcinnamon-desktop/gnome-languages.c:701
 msgid "Unspecified"
-msgstr ""
+msgstr "No especificat"
 
 #. Date/Time format defaults - options are stored in org.cinnamon.desktop.interface keys.
 #. * The wall clock is used variously in Cinnamon applets and desklets, as well as
@@ -34,22 +35,22 @@ msgstr "%A, %-e %B"
 #. Default date/time format when show-date, show-seconds, use-24h are set
 #: libcinnamon-desktop/gnome-wall-clock.c:72
 msgid "%A %B %-e, %R:%S"
-msgstr "%A %d de %B, %R:%S"
+msgstr "%A %d %B, %R:%S"
 
 #. Default date/time format when show-date, show-seconds are set
 #: libcinnamon-desktop/gnome-wall-clock.c:75
 msgid "%A %B %-e, %-l:%M:%S %p"
-msgstr "%A %d de %B, %-l:%M:%S %p"
+msgstr "%A %d %B, %-l:%M:%S %p"
 
 #. Default date/time format when show-date, use-24h are set
 #: libcinnamon-desktop/gnome-wall-clock.c:78
 msgid "%A %B %-e, %R"
-msgstr "%A %d de %B, %R"
+msgstr "%A %d %B, %R"
 
 #. Default date/time format when just show-date is set
 #: libcinnamon-desktop/gnome-wall-clock.c:81
 msgid "%A %B %-e, %-l:%M %p"
-msgstr "%A %d de %B, %-l:%M %p"
+msgstr "%A %d %B, %-l:%M %p"
 
 #. Default date/time format when show-seconds, use-24h are set
 #: libcinnamon-desktop/gnome-wall-clock.c:84
