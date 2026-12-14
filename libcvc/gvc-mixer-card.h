@@ -74,6 +74,7 @@ GType                 gvc_mixer_card_get_type          (void);
 guint                 gvc_mixer_card_get_id            (GvcMixerCard *card);
 guint                 gvc_mixer_card_get_index         (GvcMixerCard *card);
 const char *          gvc_mixer_card_get_name          (GvcMixerCard *card);
+const char *          gvc_mixer_card_get_pa_name       (GvcMixerCard *card);
 const char *          gvc_mixer_card_get_icon_name     (GvcMixerCard *card);
 GvcMixerCardProfile * gvc_mixer_card_get_profile       (GvcMixerCard *card);
 const GList *         gvc_mixer_card_get_profiles      (GvcMixerCard *card);
@@ -88,6 +89,8 @@ int                   gvc_mixer_card_profile_compare   (GvcMixerCardProfile *a,
 /* private */
 gboolean              gvc_mixer_card_set_name          (GvcMixerCard *card,
                                                         const char   *name);
+gboolean              gvc_mixer_card_set_pa_name       (GvcMixerCard *card,
+                                                        const char   *pa_name);
 gboolean              gvc_mixer_card_set_icon_name     (GvcMixerCard *card,
                                                         const char   *name);
 gboolean              gvc_mixer_card_set_profile       (GvcMixerCard *card,

@@ -739,6 +739,26 @@ gvc_mixer_ui_device_get_port (GvcMixerUIDevice *device)
         return device->priv->port_name;
 }
 
+/**
+ * gvc_mixer_ui_device_get_card_pa_name:
+ * @device: a #GvcMixerUIDevice
+ *
+ * Gets the sound server's internal name of the card this device belongs to,
+ * which stays stable across sessions and tells identical cards apart.
+ *
+ * Returns: (nullable): the card's internal name, or %NULL if the device has no card
+ */
+const gchar *
+gvc_mixer_ui_device_get_card_pa_name (GvcMixerUIDevice *device)
+{
+        g_return_val_if_fail (GVC_IS_MIXER_UI_DEVICE (device), NULL);
+
+        if (device->priv->card == NULL)
+                return NULL;
+
+        return gvc_mixer_card_get_pa_name (device->priv->card);
+}
+
 gboolean
 gvc_mixer_ui_device_has_ports (GvcMixerUIDevice *device)
 {
