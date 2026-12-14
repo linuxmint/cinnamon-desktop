@@ -1,3 +1,13 @@
+cinnamon-desktop (6.8.4) adrien; urgency=medium
+
+  [ Mejans ]
+  * Update format (#285)
+
+  [ ButterflyOfFire ]
+  * l10n : Add kabyle locale (#286)
+
+ -- Clement Lefebvre <root@linuxmint.com>  Mon, 14 Dec 2026 13:50:18 +0000
+
 cinnamon-desktop (6.8.3) adrien; urgency=medium
 
   [ bagjunggyu ]
