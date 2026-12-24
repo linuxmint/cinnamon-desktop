@@ -102,14 +102,14 @@
       </description>
     </key>
     <key name="icon-theme" type="s">
-      <default>'gnome'</default>
+      <default>'AdwaitaLegacy'</default>
       <summary>Icon Theme</summary>
       <description>
         Icon theme to use for the panel, nautilus etc.
       </description>
     </key>
     <key name="icon-theme-backup" type="s">
-      <default>'gnome'</default>
+      <default>'AdwaitaLegacy'</default>
       <summary>Icon Theme Backup</summary>
       <description>
         This is used to store the current icon theme when high contrast is enabled.
