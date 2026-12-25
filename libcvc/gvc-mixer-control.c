@@ -2641,6 +2641,7 @@ update_card (GvcMixerControl      *control,
 
         gvc_mixer_card_set_profiles (card, profile_list);
         gvc_mixer_card_set_name (card, pa_proplist_gets (info->proplist, "device.description"));
+        gvc_mixer_card_set_pa_name (card, info->name);
         gvc_mixer_card_set_icon_name (card, pa_proplist_gets (info->proplist, "device.icon_name"));
         if (info->active_profile != NULL)
                 gvc_mixer_card_set_profile (card, info->active_profile->name);
