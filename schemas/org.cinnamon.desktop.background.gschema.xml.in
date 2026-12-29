@@ -20,7 +20,7 @@
       </description>
     </key>
     <key name="picture-uri" type="s">
-      <default>'file://@datadir@/themes/Adwaita/backgrounds/adwaita-timed.xml'</default>
+      <default>''</default>
       <summary>Picture URI</summary>
       <description>
         URI to use for the background image. Note that the backend only supports
