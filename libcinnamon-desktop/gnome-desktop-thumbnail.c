@@ -1326,14 +1326,11 @@ maybe_fix_ownership (GnomeDesktopThumbnailFactory *factory, const gchar *path)
     }
 }
 
-static gboolean
+static void
 make_thumbnail_dirs (GnomeDesktopThumbnailFactory *factory)
 {
   char *thumbnail_dir;
   char *image_dir;
-  gboolean res;
-
-  res = FALSE;
 
   thumbnail_dir = g_build_filename (g_get_user_cache_dir (),
 				    "thumbnails",
@@ -1342,7 +1339,6 @@ make_thumbnail_dirs (GnomeDesktopThumbnailFactory *factory)
     {
       g_mkdir (thumbnail_dir, 0700);
       maybe_fix_ownership (factory, thumbnail_dir);
-      res = TRUE;
     }
 
   image_dir = g_build_filename (thumbnail_dir,
@@ -1352,24 +1348,18 @@ make_thumbnail_dirs (GnomeDesktopThumbnailFactory *factory)
     {
       g_mkdir (image_dir, 0700);
       maybe_fix_ownership (factory, image_dir);
-      res = TRUE;
     }
 
   g_free (thumbnail_dir);
   g_free (image_dir);
-  
-  return res;
 }
 
-static gboolean
+static void
 make_thumbnail_fail_dirs (GnomeDesktopThumbnailFactory *factory)
 {
   char *thumbnail_dir;
   char *fail_dir;
   char *app_dir;
-  gboolean res;
-
-  res = FALSE;
 
   thumbnail_dir = g_build_filename (g_get_user_cache_dir (),
 				    "thumbnails",
@@ -1378,7 +1368,6 @@ make_thumbnail_fail_dirs (GnomeDesktopThumbnailFactory *factory)
     {
       g_mkdir (thumbnail_dir, 0700);
       maybe_fix_ownership (factory, thumbnail_dir);
-      res = TRUE;
     }
 
   fail_dir = g_build_filename (thumbnail_dir,
@@ -1388,7 +1377,6 @@ make_thumbnail_fail_dirs (GnomeDesktopThumbnailFactory *factory)
     {
       g_mkdir (fail_dir, 0700);
       maybe_fix_ownership (factory, fail_dir);
-      res = TRUE;
     }
 
   app_dir = g_build_filename (fail_dir,
@@ -1398,14 +1386,11 @@ make_thumbnail_fail_dirs (GnomeDesktopThumbnailFactory *factory)
     {
       g_mkdir (app_dir, 0700);
       maybe_fix_ownership (factory, app_dir);
-      res = TRUE;
     }
 
   g_free (thumbnail_dir);
   g_free (fail_dir);
   g_free (app_dir);
-  
-  return res;
 }
 
 
@@ -1461,14 +1446,8 @@ gnome_desktop_thumbnail_factory_save_thumbnail (GnomeDesktopThumbnailFactory *fa
 
   tmp_path = g_strconcat (path, ".XXXXXX", NULL);
 
+  make_thumbnail_dirs (factory);
   tmp_fd = g_mkstemp (tmp_path);
-  if (tmp_fd == -1 &&
-      make_thumbnail_dirs (factory))
-    {
-      g_free (tmp_path);
-      tmp_path = g_strconcat (path, ".XXXXXX", NULL);
-      tmp_fd = g_mkstemp (tmp_path);
-    }
 
   if (tmp_fd == -1)
     {
@@ -1569,14 +1548,8 @@ gnome_desktop_thumbnail_factory_create_failed_thumbnail (GnomeDesktopThumbnailFa
 
   tmp_path = g_strconcat (path, ".XXXXXX", NULL);
 
+  make_thumbnail_fail_dirs (factory);
   tmp_fd = g_mkstemp (tmp_path);
-  if (tmp_fd == -1 &&
-      make_thumbnail_fail_dirs (factory))
-    {
-      g_free (tmp_path);
-      tmp_path = g_strconcat (path, ".XXXXXX", NULL);
-      tmp_fd = g_mkstemp (tmp_path);
-    }
 
   if (tmp_fd == -1)
     {
